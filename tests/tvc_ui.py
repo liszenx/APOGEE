@@ -132,6 +132,8 @@ def check():
         th=interp(rows,t,6);ph=rows[max(j for j in range(len(rows)) if rows[j][0]<=t)][7]
         axis=(math.sin(ph)*math.cos(th),math.cos(ph)*math.cos(th),math.sin(th))
         return math.degrees(math.acos(max(-1,min(1,sum(a*b_ for a,b_ in zip(d,axis))))))
+    dial=w.findChild(QObject,'tvcReplayDial')
+    assert dial and dial.property('visible')
     checked=0
     for tm in (0.3,0.55,0.9,1.4):
         w.setProperty('clock',tm);yield 'short'
@@ -142,6 +144,7 @@ def check():
         c=prop('clock');assert any(abs(r[0]-c)<1e-12 for r in rows),'step landed between samples'
         assert abs(nozzleAngle()-recordedAngle(c))<0.05;checked+=1
     w.setProperty('clock',0.5);yield 'short'
+    assert dial.property('pitchRad') is not None and dial.property('yawRad') is not None
     plumes=[o for o in named('plume') if o.property('visible')]
     assert len(plumes)==1,len(plumes)
     assert 'gimbalSwing' in ancestors(plumes[0]),'plume is not attached to the nozzle'

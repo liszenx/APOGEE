@@ -54,6 +54,8 @@ def check():
     dlg.write(QUrl.fromLocalFile(str(out)))
     yield
     assert printed and Path(printed[-1]['path'])==out and out.exists(),printed
+    # The bundled iText license requires the PDF producer entry to survive export.
+    assert b'/Producer(iText' in out.read_bytes()
     pdf=QPdfDocument();pdf.load(str(out))
     assert pdf.pageCount()==printed[-1]['pages']>=5,(pdf.pageCount(),printed[-1])
     text=pdf.getAllText(0).text()

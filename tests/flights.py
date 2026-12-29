@@ -98,6 +98,9 @@ try:
         folder=Path(tmp);ready();w.setTheme(3)
         # Seven flights with the same name, as after pressing Run seven times; each has its own apogee.
         d=json.loads((root/'build/smoke.apogee').read_bytes());one=d['runs'][0]
+        # The simulation can produce a different row count for each wind realization.
+        expected_rows=len(one['rows'])
+        assert expected_rows>107
         d['runs']=[dict(one,name='Configuration 1',apogee=100.0+i) for i in range(7)]
         path=folder/'Flights.apogee';path.write_text(json.dumps(d,separators=(',',':')),encoding='utf-8')
         b.open(QUrl.fromLocalFile(str(path)));ready();closeReport()
@@ -186,8 +189,8 @@ try:
         def rename(to):b.revise(dict(b.edits,**{'3':dict(b.edits.get('3',{}),name=to)}));ready();pause(100)
         others=lambda:qml('aRemoveOthers').trigger(None)
         def unread():   # samples that are first read after a deletion, when the flight has another place
-            fresh(0);assert w.property('runId')==6;others();yes();w.go(2);pause(400);assert have()==[6] and shown()==6 and qml('table.n')==214 and qml('last')>1,'the kept flight is empty'
-            undo();w.selectRun(4);assert shown()==4 and qml('table.n')==214
+            fresh(0);assert w.property('runId')==6;others();yes();w.go(2);pause(400);assert have()==[6] and shown()==6 and qml('table.n')==expected_rows and qml('last')>1,'the kept flight is empty'
+            undo();w.selectRun(4);assert shown()==4 and qml('table.n')==expected_rows
             fresh(2);drop(0);w.setProperty('branchView',1);pause(200);assert qml('table.n')==107,'the stage is empty'
         def queued():   # pressed while the engine prints: the dialog comes later, for the flights meant at the press
             fresh(2);w.selectRun(2);pause(200);b.catalog();assert b.busy and not b.running;others();w.selectRun(4);yes();assert have()==[2],('kept another flight than the one on show at the press',have())

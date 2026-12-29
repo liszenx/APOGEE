@@ -1,0 +1,218 @@
+Additional dependencies identified in the OpenRocket 24.12 JAR and Gradle files.
+Some are build inputs or optional libraries. These are not all verified byte-for-byte matches.
+
+angus-activation-2.0.2-sources.jar
+https://repo.maven.apache.org/maven2/org/eclipse/angus/angus-activation/2.0.2/angus-activation-2.0.2-sources.jar
+SHA-256 f8f6d9d9f546f610b566d8122ea9bdf6eb8f0af7357bfd2182bd582e04336e41
+
+asm-9.7.1-sources.jar
+https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.7.1/asm-9.7.1-sources.jar
+SHA-256 22e9507b0c494daaedb33b8148c30cd618c6dacc3992be8b50eaaafeb6a8ba8d
+
+asm-commons-9.7.1-sources.jar
+https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.7.1/asm-commons-9.7.1-sources.jar
+SHA-256 a2bd3ba563c5f2e19eea66df99437ef81d69a0dcb3def07028442a273a2da562
+
+classgraph-4.8.165-sources.jar
+https://repo.maven.apache.org/maven2/io/github/classgraph/classgraph/4.8.165/classgraph-4.8.165-sources.jar
+SHA-256 246048be091c92ca4df9ab4f46b314a284bb1d601c85b8af99bbab773c73ee7a
+
+commonmark-0.21.0-sources.jar
+https://repo.maven.apache.org/maven2/org/commonmark/commonmark/0.21.0/commonmark-0.21.0-sources.jar
+SHA-256 a25b642c859cfed4b8a17c58390b49c6ba1cd732866f5220c0dc1dfe51962cdd
+
+commons-beanutils-1.9.4-sources.jar
+https://repo.maven.apache.org/maven2/commons-beanutils/commons-beanutils/1.9.4/commons-beanutils-1.9.4-sources.jar
+SHA-256 132c9cee7ad5045766b76e17cbf23293c873d55f041fabf0e2c3d2168efce696
+
+commons-collections-3.2.2-sources.jar
+https://repo.maven.apache.org/maven2/commons-collections/commons-collections/3.2.2/commons-collections-3.2.2-sources.jar
+SHA-256 a5b5ee16a02edadf7fe637f250217c19878bc6134f15eb55635c48996f6fed1d
+
+commons-collections4-4.4-sources.jar
+https://repo.maven.apache.org/maven2/org/apache/commons/commons-collections4/4.4/commons-collections4-4.4-sources.jar
+SHA-256 93b4ff13ee810830a247dfa83bf5b73c401a591af4c11f3efb9b9da581e70452
+
+commons-lang3-3.12.0-sources.jar
+https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.12.0/commons-lang3-3.12.0-sources.jar
+SHA-256 325a4551eee7d99f7616aa05b00ee3ca9d0cdc8face1b252a9864f2d945c58b3
+
+commons-logging-1.2-sources.jar
+https://repo.maven.apache.org/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2-sources.jar
+SHA-256 44347acfe5860461728e9cb33251e97345be36f8a0dfd5c5130c172559455f41
+
+commons-text-1.10.0-sources.jar
+https://repo.maven.apache.org/maven2/org/apache/commons/commons-text/1.10.0/commons-text-1.10.0-sources.jar
+SHA-256 e767596163da9b22e8fc83ff954e41e19e96744df7625b06f8daac3c4d60f79d
+
+error_prone_annotations-2.7.1-sources.jar
+https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.7.1/error_prone_annotations-2.7.1-sources.jar
+SHA-256 e38921f918b8ad8eabd12bc61de426fa96c72de077054e9147d2f9fe7c648923
+
+failureaccess-1.0.1-sources.jar
+https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1-sources.jar
+SHA-256 092346eebbb1657b51aa7485a246bf602bb464cc0b0e2e1c7e7201fadce1e98f
+
+flatlaf-3.6.1-sources.jar
+https://repo.maven.apache.org/maven2/com/formdev/flatlaf/3.6.1/flatlaf-3.6.1-sources.jar
+SHA-256 af79f24fc795b55c9e937f4ea15f844ee19f86c5078f79c00c6c6f7527935ba4
+
+flatlaf-extras-3.6.1-sources.jar
+https://repo.maven.apache.org/maven2/com/formdev/flatlaf-extras/3.6.1/flatlaf-extras-3.6.1-sources.jar
+SHA-256 b2ab0d089517f8a7836341aede419a70f9cc974fedb367f65b8b117528aae36e
+
+flatlaf-intellij-themes-3.6.1-sources.jar
+https://repo.maven.apache.org/maven2/com/formdev/flatlaf-intellij-themes/3.6.1/flatlaf-intellij-themes-3.6.1-sources.jar
+SHA-256 edc8ff4c108437e33e1c957d30d1d2cae2f911daad8b3e08ab229e4814ae0ca4
+
+gluegen-rt-2.5.0-sources.jar
+https://jogamp.org/deployment/maven/org/jogamp/gluegen/gluegen-rt/2.5.0/gluegen-rt-2.5.0-sources.jar
+SHA-256 e9617be560e592ef20065f237f1afb42cf320c907f03b91291a36898df273add
+
+graal-sdk-23.0.3-sources.jar
+https://repo.maven.apache.org/maven2/org/graalvm/sdk/graal-sdk/23.0.3/graal-sdk-23.0.3-sources.jar
+SHA-256 b39daa0ef356572e4461c0c9f46f6d03424b04b5ce99891ed80bc837cc7842b2
+
+guava-31.0.1-jre-sources.jar
+https://repo.maven.apache.org/maven2/com/google/guava/guava/31.0.1-jre/guava-31.0.1-jre-sources.jar
+SHA-256 fc0fb66f315f10b8713fc43354936d3649a8ad63f789d42fd7c3e55ecf72e092
+
+guice-7.0.0-sources.jar
+https://repo.maven.apache.org/maven2/com/google/inject/guice/7.0.0/guice-7.0.0-sources.jar
+SHA-256 34628dd3720066e77e29c418968f31481059583cbf0f15803d583f756f31a933
+
+icu4j-72.1-sources.jar
+https://repo.maven.apache.org/maven2/com/ibm/icu/icu4j/72.1/icu4j-72.1-sources.jar
+SHA-256 e90b4f8dd0e0ed1f8d5bf42c91c93d8aea13882eedd7aa3808123e7cb621f5d9
+
+istack-commons-runtime-4.1.2-sources.jar
+https://repo.maven.apache.org/maven2/com/sun/istack/istack-commons-runtime/4.1.2/istack-commons-runtime-4.1.2-sources.jar
+SHA-256 395597030176cf4186495a26c024bbba2f74c1f4b0f1c655063be605862846fd
+
+j2objc-annotations-1.3-sources.jar
+https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/1.3/j2objc-annotations-1.3-sources.jar
+SHA-256 ba4df669fec153fa4cd0ef8d02c6d3ef0702b7ac4cabe080facf3b6e490bb972
+
+jakarta.activation-api-2.1.2-sources.jar
+https://repo.maven.apache.org/maven2/jakarta/activation/jakarta.activation-api/2.1.2/jakarta.activation-api-2.1.2-sources.jar
+SHA-256 cffd53ecb6895ed462084572cdff1127b12df719900b04c32c587c0e2fde0717
+
+jakarta.activation-api-2.1.3-sources.jar
+https://repo.maven.apache.org/maven2/jakarta/activation/jakarta.activation-api/2.1.3/jakarta.activation-api-2.1.3-sources.jar
+SHA-256 954abd2c15376fe6a78cf1cad259988e51d689e74ea0eeb5c01894786bc92662
+
+jakarta.inject-api-2.0.1-sources.jar
+https://repo.maven.apache.org/maven2/jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1-sources.jar
+SHA-256 44f4c73fda69f8b7d87136f0f789f042f54e8ff506d40aa126199baf3752d1c9
+
+jakarta.json-2.0.1-sources.jar
+https://repo.maven.apache.org/maven2/org/glassfish/jakarta.json/2.0.1/jakarta.json-2.0.1-sources.jar
+SHA-256 4a799d3961be710c9d18481d47bb4041f44f2bc73ab0672b65f45b9aaf8a653f
+
+jakarta.json-api-2.0.0-sources.jar
+https://repo.maven.apache.org/maven2/jakarta/json/jakarta.json-api/2.0.0/jakarta.json-api-2.0.0-sources.jar
+SHA-256 658e4c8cbfb2e010fea3d7f4bf64b5872cdba3591ad058e84cf4fae59931fca7
+
+jakarta.json.bind-api-2.0.0-sources.jar
+https://repo.maven.apache.org/maven2/jakarta/json/bind/jakarta.json.bind-api/2.0.0/jakarta.json.bind-api-2.0.0-sources.jar
+SHA-256 dc815d596dc1333c93f9ec61d52f80410a694eac4f1792c34dc3aae3797060ce
+
+jakarta.xml.bind-api-4.0.2-sources.jar
+https://repo.maven.apache.org/maven2/jakarta/xml/bind/jakarta.xml.bind-api/4.0.2/jakarta.xml.bind-api-4.0.2-sources.jar
+SHA-256 184305ed5a6591daca02bfd326fc3cd76262f67348147dcaf1b4bd61135a981a
+
+jaxb-core-4.0.5-sources.jar
+https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-core/4.0.5/jaxb-core-4.0.5-sources.jar
+SHA-256 0f98aa7d23bb68ca2b1f2ab52ea33c8dee861f04ce8f7e6769de4b7b155e3703
+
+jaxb-runtime-4.0.5-sources.jar
+https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/4.0.5/jaxb-runtime-4.0.5-sources.jar
+SHA-256 35321a7ebed062e226b4cf27edb8bc0f77c6e70c1c548b693c973b14a360f1da
+
+jcodings-1.0.58-sources.jar
+https://repo.maven.apache.org/maven2/org/jruby/jcodings/jcodings/1.0.58/jcodings-1.0.58-sources.jar
+SHA-256 91c824da6e678974aeb95b9021659fd4912fa7cf3a738438aca9f42fc643d214
+
+jcommon-1.0.24-sources.jar
+https://repo.maven.apache.org/maven2/org/jfree/jcommon/1.0.24/jcommon-1.0.24-sources.jar
+SHA-256 0189824f4e09685a98101f0388ccc1b789cf421ce301a80da50ae992cc232707
+
+jfa-1.2.0-sources.jar
+https://repo.maven.apache.org/maven2/de/jangassen/jfa/1.2.0/jfa-1.2.0-sources.jar
+SHA-256 2851ae68e8139e1558c16cea40df4a514cbdf648239be941be4b1d441adf581d
+
+jfreechart-1.5.4-sources.jar
+https://repo.maven.apache.org/maven2/org/jfree/jfreechart/1.5.4/jfreechart-1.5.4-sources.jar
+SHA-256 8730a0f6e707862c77364de429cfa543362936989779a4e2bb70e27385dbbffc
+
+jogl-all-2.5.0-sources.jar
+https://jogamp.org/deployment/maven/org/jogamp/jogl/jogl-all/2.5.0/jogl-all-2.5.0-sources.jar
+SHA-256 c0d4d1934c883b9002fa20e21beb6c9b4f564480d14a5bf5925344c612510ac1
+
+js-23.0.3-sources.jar
+https://repo.maven.apache.org/maven2/org/graalvm/js/js/23.0.3/js-23.0.3-sources.jar
+SHA-256 70a16220b6a0571e8a47a56284eb56f31c62329eff3f35c4b14f1753e60e40fe
+
+js-scriptengine-23.0.3-sources.jar
+https://repo.maven.apache.org/maven2/org/graalvm/js/js-scriptengine/23.0.3/js-scriptengine-23.0.3-sources.jar
+SHA-256 a91c2ac8129cf5de92d680ef3a2589a930ada8ce9b17b73e60ea469c70e13df3
+
+jsr305-3.0.2-sources.jar
+https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2-sources.jar
+SHA-256 1c9e85e272d0708c6a591dc74828c71603053b48cc75ae83cce56912a2aa063b
+
+jts-core-1.19.0-sources.jar
+https://repo.maven.apache.org/maven2/org/locationtech/jts/jts-core/1.19.0/jts-core-1.19.0-sources.jar
+SHA-256 95d114a852b313891e52fe7f5b2a7fc91201194270aac027f1c73968e216513d
+
+logback-classic-1.5.0-sources.jar
+https://repo.maven.apache.org/maven2/ch/qos/logback/logback-classic/1.5.0/logback-classic-1.5.0-sources.jar
+SHA-256 5b34026fd064701d7b9e6a833175da0dde362169243efe87a7d2cb8254a5d519
+
+logback-core-1.5.0-sources.jar
+https://repo.maven.apache.org/maven2/ch/qos/logback/logback-core/1.5.0/logback-core-1.5.0-sources.jar
+SHA-256 9dd35d69fcc44d9617dc12743a91e6bc75945e8e29a5ab39a39175db7fb290b2
+
+miglayout-core-11.0-sources.jar
+https://repo.maven.apache.org/maven2/com/miglayout/miglayout-core/11.0/miglayout-core-11.0-sources.jar
+SHA-256 357494b78c7c108eab32cc0828094da43870455ff04888e80ee81d60d65e14ae
+
+miglayout-swing-11.0-sources.jar
+https://repo.maven.apache.org/maven2/com/miglayout/miglayout-swing/11.0/miglayout-swing-11.0-sources.jar
+SHA-256 f19e4ebce8d07335a3243e26dcdb2756d8e2e8d974ad984b2b454c10f85f2b99
+
+obj-0.4.0-sources.jar
+https://repo.maven.apache.org/maven2/de/javagl/obj/0.4.0/obj-0.4.0-sources.jar
+SHA-256 127e64af1479f7b33f21d71c81da74d6425799b7704d0b4c824a2982878e0b35
+
+opencsv-5.7.1-sources.jar
+https://repo.maven.apache.org/maven2/com/opencsv/opencsv/5.7.1/opencsv-5.7.1-sources.jar
+SHA-256 dd0515aac4cd8a9f22afe9f985cbf6fc340cbbbdae323a1f62f6386ab1db405a
+
+oshi-core-5.8.6-sources.jar
+https://repo.maven.apache.org/maven2/com/github/oshi/oshi-core/5.8.6/oshi-core-5.8.6-sources.jar
+SHA-256 ada51d699d7e30452b46544a48609c9ce12713d4adb4bd73dd89a3033332fc74
+
+rsyntaxtextarea-3.4.0-sources.jar
+https://repo.maven.apache.org/maven2/com/fifesoft/rsyntaxtextarea/3.4.0/rsyntaxtextarea-3.4.0-sources.jar
+SHA-256 83cdf948425b70d9b9125e22f14601c0bc90f4c2837f4317c670eb7cc9d9e23b
+
+slf4j-api-2.0.12-sources.jar
+https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.12/slf4j-api-2.0.12-sources.jar
+SHA-256 f05052e5924887edee5ba8228d210e763f85032e2b58245a37fa71e049950787
+
+truffle-api-23.0.3-sources.jar
+https://repo.maven.apache.org/maven2/org/graalvm/truffle/truffle-api/23.0.3/truffle-api-23.0.3-sources.jar
+SHA-256 309dbc5d78c129fdb42c92fb9930da4941d9935c519dc6a46121a177446a327f
+
+txw2-4.0.5-sources.jar
+https://repo.maven.apache.org/maven2/org/glassfish/jaxb/txw2/4.0.5/txw2-4.0.5-sources.jar
+SHA-256 4d540d93406288d5d54d3b889b12b013514fcf0e3c9ce365d3dae07aceb32036
+
+versioncompare-1.5.0-sources.jar
+https://repo.maven.apache.org/maven2/io/github/g00fy2/versioncompare/1.5.0/versioncompare-1.5.0-sources.jar
+SHA-256 7a127b3e4cd9345ff51a20473ceea35d86d3e494af812e4e6fb78dcffa40a334
+
+yasson-2.0.1-sources.jar
+https://repo.maven.apache.org/maven2/org/eclipse/yasson/2.0.1/yasson-2.0.1-sources.jar
+SHA-256 45cc676ff38ecdedf3286b6aab1378e1828deaf991d9bb47113abe7865d25a6a

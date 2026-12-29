@@ -19,6 +19,7 @@ Tracked against the [OpenRocket feature inventory](https://openrocket.info/featu
 | Trapezoid, elliptical, free-form and tube fins | Baseline import. Trapezoidal, elliptical and tube parameters plus freeform outline coordinates. Preview has limited support for concave or tube shapes. |
 | Cant | Retained by engine. Preview omits cant. |
 | Stages and clusters | Set stage motors and separation events. Inspect flight branches in Results, replay and CSV. |
+| Thrust vector control | Per-stage gimbal preview, recorded pitch and yaw, steering telemetry and CSV channels. The replay dial requires a flight with TVC data. |
 | Pods | Baseline import and partial instance geometry. |
 | Mass and CG from geometry and density | Baseline calculation. Bulk material assignment for supported components. |
 | Mass, CG and CD overrides | Existing settings retained, selective mass editing only. |

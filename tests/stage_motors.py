@@ -65,6 +65,7 @@ def fly(what):
     yield from until(lambda:runs()==n+1 and quiet(),what)
 def last():return b.project['runs'][-1].data()
 def check():
+    w.setTheme(3)
     yield from until(lambda:b.model.get('components') and quiet(),'start')
     # Two stages, both with a mount and a gimbal, no parachute: high-power motors here have no ejection charge.
     add=lambda kind,to:dict(action='add',kind=kind,target=to)

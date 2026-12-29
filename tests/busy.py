@@ -47,13 +47,13 @@ def check():
     n=len(kinds())
     # 2. File chosen in the Open dialog while busy: it opens once the engine is free.
     dlg=next(o for o in w.findChildren(QObject) if o.property('nameFilters') and 'Designs' in str(js(o.property('nameFilters'))))
-    dlg.setProperty('selectedFile',QUrl.fromLocalFile(str(root/'build/smoke.aerion')))
+    dlg.setProperty('selectedFile',QUrl.fromLocalFile(str(root/'build/smoke.apogee')))
     b.example('__blank')
     yield from wait(lambda:'NoseCone' not in kinds() and not b.busy,'blank design')
     b.catalog();assert b.busy
     QMetaObject.invokeMethod(dlg,'accepted')
     yield from wait(lambda:'NoseCone' in kinds() and not b.busy,'file opened after the busy request')
-    assert core_path().endswith('smoke.aerion'),core_path()
+    assert core_path().endswith('smoke.apogee'),core_path()
     assert not warnings,warnings[:5]
     print('Busy-engine checks passed')
     app.exit(0)

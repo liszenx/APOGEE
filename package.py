@@ -23,7 +23,18 @@ shutil.copytree(root/'docs',bundle/'docs',dirs_exist_ok=True)
 shutil.copy2(src,bundle/'docs')
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
-files=[p for p in sorted(bundle.rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.name!='inventory.sha256' and not (p.parent==bundle/'docs' and p.name.endswith('-source.zip') and p.name!=src.name)]
+# Do not redistribute unused PDF, virtual keyboard, scene graph or extra image plugins.
+# The embedded Python runtime uses the QtBase image plugins and QtSvg.
+def needed(p):
+    name=p.relative_to(bundle).as_posix().lower()
+    if name.startswith('desktop/pyside6/plugins/imageformats/'):
+        return p.name.lower() in ('qgif.dll','qico.dll','qjpeg.dll','qsvg.dll')
+    if name.startswith('desktop/pyside6/qml/qtquick/'):
+        return name.split('/')[4] not in ('pdf','virtualkeyboard','scene2d','scene3d')
+    if name.startswith('desktop/shiboken6/') and p.name.lower() in ('vcamp140.dll','vccorlib140.dll','vcomp140.dll'):
+        return False
+    return True
+files=[p for p in sorted(bundle.rglob('*')) if p.is_file() and needed(p) and '__pycache__' not in p.parts and p.name!='inventory.sha256' and not (p.parent==bundle/'docs' and p.name.endswith('-source.zip') and p.name!=src.name)]
 inventory=bundle/'inventory.sha256'
 inventory.write_text(''.join(f'{sha(p)}  {p.relative_to(bundle).as_posix()}\n' for p in files))
 files.append(inventory)

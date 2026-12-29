@@ -663,6 +663,23 @@ ApplicationWindow {
         if(!gone.length)return parts
         return parts.filter(p=>!(stageOfPart[p.key]||[]).some(k=>gone.includes(k)))
     }
+    // Keep the launch clock shared. A missing stage ID must never display another stage's geometry.
+    readonly property var separatedViews:{
+        if(page!==3||!droppedSig||flight.measured)return []
+        const gone=droppedSig.split(","),out=[],seen=new Set()
+        for(let i=1;i<(flight.stages||[]).length;i++){
+            const b=flight.stages[i],key=parts[b.stage]?.key
+            if(!key||seen.has(key)||!gone.includes(key)||!b.table?.n)continue
+            seen.add(key)
+            const visibleParts=drawParts.filter(p=>{
+                const ancestors=stageOfPart[p.key??parts[p.owner]?.key]||[]
+                return ancestors.filter(k=>gone.includes(k)).pop()===key
+            })
+            if(visibleParts.length)out.push({i:i,parts:visibleParts})
+        }
+        return out
+    }
+    property bool showSeparated:true
     property int configId:0
     property var config:configs[configId]||({})
     property var library:[]
@@ -4766,7 +4783,7 @@ ApplicationWindow {
                         visible:page===3;Layout.fillWidth:true;Layout.preferredHeight:prefs.replayScene;Layout.minimumHeight:135
                         Layout.maximumHeight:Math.max(135,parent.height-430);color:studio?"#242b36":dark?"#111725":"#eef2f7";radius:8;clip:true
                         Scene{
-                            id:replay;anchors.fill:parent;parts:page===3&&!flight.measured&&runId>=0&&core.matches(runId)?win.replayParts:[]
+                            id:replay;anchors.fill:parent;anchors.leftMargin:stageRail.visible?stageRail.width+8:0;anchors.rightMargin:telemetry.visible?telemetry.width+16:0;parts:page===3&&!flight.measured&&runId>=0&&core.matches(runId)?win.replayParts:[]
                             gimbals:replay.parts.length?win.replayGimbals:[]
                             plumes:win.replayPlumes;effects:win.effects;clock:win.clock;plumeOver:dark?0.25:1
                             tail:effects>0&&win.replayPlumes.length?Math.max(...win.replayPlumes.map(x=>1000*x.radius*30+(x.gimbal>=0?40:10))):0
@@ -4774,11 +4791,74 @@ ApplicationWindow {
                             yaw:Number(sample[7]||0)*180/Math.PI
                             enabled:false
                         }
-                        Small{anchors.left:parent.left;anchors.top:parent.top;anchors.margins:14;text:replay.parts.length?(attitude.illustrated?"Under parachute   /   attitude illustrated, the engine does not simulate it after deployment":"Attitude from the engine   /   pitch "+fmt(sampleAt(6)*180/Math.PI,0)+"°   ·   angle of attack "+fmt((sampleAt(13)??NaN)*180/Math.PI,1)+"°   /   roll unavailable"):flight.measured?"Measured altitude   /   orientation unavailable":"Design changed   /   recorded samples only"}
-                        Small{anchors.left:parent.left;anchors.bottom:parent.bottom;anchors.margins:14;text:"E  "+fmt(sample[4])+" m     N  "+fmt(sample[5])+" m"}
+                        Small{anchors.left:replay.left;anchors.right:replay.right;anchors.top:parent.top;anchors.margins:10;text:replay.parts.length?(attitude.illustrated?"Under parachute   /   attitude illustrated, the engine does not simulate it after deployment":"Attitude from the engine   /   pitch "+fmt(sampleAt(6)*180/Math.PI,0)+"°   ·   angle of attack "+fmt((sampleAt(13)??NaN)*180/Math.PI,1)+"°   /   roll unavailable"):flight.measured?"Measured altitude   /   orientation unavailable":"Design changed   /   recorded samples only"}
+                        Small{anchors.left:replay.left;anchors.bottom:parent.bottom;anchors.margins:10;text:"E  "+fmt(sample[4])+" m     N  "+fmt(sample[5])+" m"}
+                        ListView {
+                            id:stageRail;objectName:"separatedStages"
+                            visible:win.showSeparated&&count>0
+                            anchors.left:parent.left;anchors.top:parent.top;anchors.bottom:parent.bottom
+                            anchors.margins:6;orientation:ListView.Horizontal;spacing:6;clip:true
+                            width:Math.min(parent.width*0.45,count*174)
+                            model:win.showSeparated?win.separatedViews:[]
+                            ScrollBar.horizontal:ScrollBar {policy:stageRail.contentWidth>stageRail.width?ScrollBar.AlwaysOn:ScrollBar.AlwaysOff}
+                            delegate:Rectangle {
+                                id:tile
+                                required property var modelData
+                                readonly property int branchId:modelData.i
+                                readonly property var branch:win.flight.stages?.[branchId]||({})
+                                readonly property var dataTable:branch.table||Flights.none
+                                readonly property real atTime:Math.min(win.clock,branch.landing?.time??dataTable.end)
+                                readonly property bool landed:!!branch.landing?.landed&&win.clock>=branch.landing.time
+                                readonly property real deploy:branch.analysis?.deployTime??-1
+                                readonly property bool canopy:deploy>=0&&atTime>=deploy&&!landed
+                                readonly property var pitchAngle:dataTable.mix(6,atTime)
+                                readonly property var altitude:dataTable.mix(1,atTime)
+                                width:168;height:stageRail.height;radius:7;color:win.pane;border.color:win.edge;clip:true
+                                Small {
+                                    anchors.left:parent.left;anchors.right:parent.right;anchors.top:parent.top;anchors.margins:9
+                                    color:win.stageColors[(tile.branchId-1)%win.stageColors.length];font.bold:true
+                                    text:win.branchName(tile.branchId)
+                                }
+                                Scene {
+                                    objectName:"detachedStage"+tile.branchId
+                                    anchors.fill:parent;anchors.topMargin:25;anchors.bottomMargin:36
+                                    fitStage:true;enabled:false;parts:tile.modelData.parts
+                                    tilt:tile.landed||tile.canopy?90:tile.pitchAngle===null?0:90-tile.pitchAngle*180/Math.PI
+                                    yaw:(tile.dataTable.mix(7,tile.atTime)??0)*180/Math.PI
+                                    chute:tile.canopy?Math.min(1,(tile.atTime-tile.deploy)/0.75):0
+                                }
+                                Small {
+                                    anchors.bottom:parent.bottom;anchors.bottomMargin:10;anchors.horizontalCenter:parent.horizontalCenter
+                                    text:tile.landed?"Landed  ·  "+fmt(tile.atTime,2)+" s":(tile.canopy?"Chute · ":"Altitude  ")+(tile.altitude===null?"—":fmt(tile.altitude,1)+" m")
+                                }
+                            }
+                        }
+                        // Plot recorded simulation channels on a labelled, symmetric scale.
+                        Rectangle {
+                            id:tvcDial;objectName:"tvcReplayDial"
+                            visible:win.tvcFlight&&replay.parts.length>0&&parent.height>=135&&replay.width>215
+                            anchors.left:replay.left;anchors.leftMargin:10;anchors.verticalCenter:parent.verticalCenter
+                            width:88;height:88;radius:9;color:win.pane;border.color:win.edge
+                            readonly property var pitchRad:win.tvcFlight?win.sampleAt(17):null
+                            readonly property var yawRad:win.tvcFlight?win.sampleAt(18):null
+                            readonly property real scaleDeg:Math.max(1,...win.replayGimbals.map(g=>g.maxAngle||0),Math.ceil(Math.max(Math.abs(pitchRad||0),Math.abs(yawRad||0))*180/Math.PI))
+                            Small {anchors.horizontalCenter:parent.horizontalCenter;y:3;text:"TVC  ±"+fmt(tvcDial.scaleDeg,1)+"°";font.pixelSize:10}
+                            Rectangle {
+                                x:17;y:20;width:54;height:54;radius:27;color:win.bg;border.color:win.line
+                                Rectangle {width:1;height:parent.height;anchors.centerIn:parent;color:win.line}
+                                Rectangle {height:1;width:parent.width;anchors.centerIn:parent;color:win.line}
+                                Rectangle {
+                                    objectName:"gimbalPoint";width:7;height:7;radius:4;color:win.blue
+                                    visible:tvcDial.pitchRad!==null&&tvcDial.yawRad!==null
+                                    x:23.5+25*(tvcDial.yawRad||0)*180/Math.PI/tvcDial.scaleDeg
+                                    y:23.5-25*(tvcDial.pitchRad||0)*180/Math.PI/tvcDial.scaleDeg
+                                }
+                            }
+                            Small {anchors.horizontalCenter:parent.horizontalCenter;y:74;text:"Yaw →   Pitch ↑";font.pixelSize:10}
+                        }
                         // Live telemetry at the replay clock, interpolated from the recorded rows.
                         Rectangle{
-                            objectName:"telemetry";visible:replay.parts.length>0
+                            id:telemetry;objectName:"telemetry";visible:replay.parts.length>0
                             anchors.right:parent.right;anchors.top:parent.top;anchors.margins:10
                             width:telemetryGrid.implicitWidth+20;height:telemetryGrid.implicitHeight+14;radius:8
                             color:Qt.rgba(win.pane.r,win.pane.g,win.pane.b,0.82);border.color:win.edge
@@ -4819,6 +4899,7 @@ ApplicationWindow {
                         spacing:4
                         Btn{text:"2D graph";primary:!plot3d;flatStyle:plot3d;onClicked:plot3d=false}
                         Btn{text:"3D path";primary:plot3d;flatStyle:!plot3d;onClicked:plot3d=true}
+                        Btn{visible:page===3&&(flight.stages||[]).length>1;text:"Stage views";primary:showSeparated;onClicked:showSeparated=!showSeparated}
                         Small{Layout.leftMargin:10;Layout.fillWidth:true;elide:Text.ElideRight
                             text:plot3d?"Drag to orbit  ·  Shift-drag or right-drag to read a point  ·  wheel to zoom  ·  double-click to reset":(page===3?"Drag on the graph to move the replay":"Press and hold to read values")+"  ·  wheel to zoom  ·  Ctrl, middle or right drag to pan  ·  double-click to reset"}
                         Small{text:"Compare";visible:records.length>1;color:caution}

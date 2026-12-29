@@ -30,7 +30,28 @@ Item {
     property real offsetY: 0
     // Replay under a recovery device: 0 hidden, 1 fully open canopy hanging above the rocket's centre.
     property real chute: 0
+    // Detached stages keep the original assembly coordinates and rotate about their own centre.
+    property bool fitStage: false
+    readonly property var stageBounds: {
+        if(!fitStage)return {centre:0,diameter:1}
+        // Fit a bounding sphere around the entire rotating mesh, including swept fins.
+        let lo=Infinity,hi=-Infinity,radius=0
+        for(let p of parts){
+            if(p.inside)continue
+            for(let pos of p.instances||[]){
+                let radial=Math.hypot(pos[1],pos[2])+(p.width||0)/2
+                for(let q of p.outline||p.profile||[]){
+                    lo=Math.min(lo,pos[0]+q[0])
+                    hi=Math.max(hi,pos[0]+q[0])
+                    radius=Math.max(radius,radial+Math.abs(q[1]))
+                }
+            }
+        }
+        if(!Number.isFinite(lo))return {centre:0,diameter:1}
+        return {centre:500*(lo+hi),diameter:Math.max(1,1000*Math.hypot(hi-lo,2*radius))}
+    }
     property real span: {
+        if(fitStage)return stageBounds.diameter
         let size=1
         for(let p of parts) if(p.profile && !p.inside)
             for(let pos of p.instances) size=Math.max(size,1000*(pos[0]+p.profile[p.profile.length-1][0]))
@@ -141,7 +162,7 @@ Item {
             Node {
                 eulerRotation: Qt.vector3d(scene.pitch,scene.yaw,0)
                 Node {
-                    y: scene.frame/2
+                    y: scene.fitStage?scene.stageBounds.centre:scene.frame/2
                     Repeater3D {
                         // Count-based model: parts keep their Model between engine replies, so live edits do not flash.
                         model: scene.parts.length

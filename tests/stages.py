@@ -46,6 +46,7 @@ def settle():
         yield 'timer'
     raise AssertionError('vehicle physics never arrived: '+str(prop('vehicleInfo'))[:300])
 def check():
+    w.setTheme(3)
     b.example('Three stage low power rocket.ork');yield
     closeReport();w.go(4);yield
     assert prop('library')
@@ -106,7 +107,17 @@ def check():
     w.setProperty('clock',seps[1]+0.05);yield 'timer'
     n2=len(prop('replayParts'))
     assert n>n1>n2>0,(n,n1,n2)
+    rail=find('separatedStages')
+    assert rail.property('count')==2 and rail.property('visible')
+    assert all(v['parts'] for v in prop('separatedViews'))
     capture('stages-replay')
+    w.setProperty('showSeparated',False);yield 'timer'
+    assert not rail.property('visible')
+    w.setProperty('showSeparated',True)
+    w.setProperty('clock',seps[0]+0.05);yield 'timer'
+    assert rail.property('count')==1
+    w.setProperty('clock',0);yield 'timer'
+    assert rail.property('count')==0
     # CSV: the sustainer file plus one per separated stage.
     out=root/'build'/'stages-export.csv'
     for old in out.parent.glob('stages-export*.csv'):old.unlink()

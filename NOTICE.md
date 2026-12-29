@@ -8,7 +8,7 @@ Project source is available at https://github.com/liszenx/APOGEE. The Windows pr
 
 ## Components in the Windows preview
 
-- OpenRocket 24.12, copyright Sampo Niskanen and contributors. GPLv3 or later with additional permission for data files. See OPENROCKET-LICENSE.txt and docs/OpenRocket-notices.txt. The unmodified JAR includes iText 5.5.13.3 under AGPLv3. See docs/AGPL-3.0.txt and retain the iText producer line on PDFs made or modified with iText.
+- OpenRocket 24.12, copyright Sampo Niskanen and contributors. GPLv3 or later with additional permission for data files. See OPENROCKET-LICENSE.txt and docs/OpenRocket-notices.txt. The PDF exporter uses iText 5.5.13.3 (AGPLv3) from the unmodified JAR. APOGEE retains the iText producer metadata. See docs/AGPL-3.0.txt and retain the iText producer line on PDFs made or modified with iText.
 - Qt 6.8.3, including Qt Quick 3D, Qt for Python and Shiboken. The Qt Company and contributors. This build uses the open-source editions. Module terms and bundled library credits are in docs/Qt-notices.txt. Qt Quick 3D is used under GPLv3.
 - GCC and MinGW-w64 runtimes, including winpthreads. See docs/MinGW-notices.txt for the GCC Runtime Library Exception, copyright and permission notices.
 - Eclipse Temurin 17.0.21+9. The jlink runtime is built by build.py. See runtime/legal for GPLv2, applicable Classpath and assembly exceptions, and individual module notices.
@@ -18,6 +18,6 @@ Project source is available at https://github.com/liszenx/APOGEE. The Windows pr
 
 ## Source and build information
 
-The [dependency source index](docs/Source-index.txt) lists the exact upstream archives and SHA-256 checksums collected for this build. It includes OpenRocket, iText, Qt, PySide, Temurin, its build scripts and Gson. See [build instructions](README.md#build-on-windows) for the local toolchain. The index is not a complete license inventory of every nested library.
+The [dependency source index](docs/Source-index.txt) lists the exact upstream archives and SHA-256 checksums collected for this build. It includes OpenRocket, iText, Qt, PySide, Temurin, its build scripts and Gson. See [build instructions](README.md#build-on-windows) for the local toolchain. See docs/Java-sources.txt and docs/Java-notices.txt for additional dependency sources and notices, including ICU 72.1. These lists do not establish redistribution clearance for every nested component.
 
 APOGEE is independent of OpenRocket and Apogee Components. Neither endorses this project. The all-in-one Windows build is for local testing while third-party redistribution review is open.

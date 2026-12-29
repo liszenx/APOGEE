@@ -15,6 +15,7 @@ One perk of a simulated launch is that you always get your rocket back.
 | Design a rocket | Start with a body tube, add fins and recovery hardware, then check the fit in side, rear and 3D views. Edit dimensions, materials and finishes in the inspector. |
 | Choose a motor | Filter by diameter, manufacturer or impulse class. Compare thrust curves and simulate up to 24 motors that fit the mount. Import your own `.eng`, `.rse` or ZIP file. |
 | Plan a flight | Set the launch site, wind layers and rod angle. Assign motors by stage, check staging events and save setups for repeat runs. |
+| Inspect thrust vector control (TVC) | Preview the gimbal in 3D. Replay the recorded pitch and yaw on a live dial and see which stage is steering. |
 | Explore trade-offs | Use the optimizer to aim for a target altitude or reduce drift. Run a Monte Carlo study to see how changes in wind, mass and thrust spread the landing points. |
 | Review a flight | Compare runs, inspect event timing and replay stage separation in 3D. Overlay measured altitude from a CSV to see where the prediction differs. |
 | Take the design to the workshop | Print a parts report, full-size templates or a fin marking guide. Export flight data as CSV and 3D models as OBJ or FBX. |
@@ -44,7 +45,22 @@ Open **Replay** and drag along the graph to watch that stretch of the flight. Th
 
 </details>
 
-All screenshots come from APOGEE 0.5.0 with **View → Theme → Studio dark** selected.
+## Follow a multistage flight
+
+Load **Three stage low power rocket** from Examples, run a flight and open **Replay**. Leave **Stage views** on. As each booster separates, its own 3D view appears beside the sustainer. Drag the time cursor back across separation to see the stack come together again.
+
+![Three-stage replay with two separated boosters and the sustainer in Studio dark](docs/studio-stages.png)
+
+The views share a clock. Each model is scaled to fit its own frame. Use **3D path** to see the trajectories in the same coordinate system. Parachute and touchdown poses are illustrations. Roll is unavailable.
+
+<details>
+<summary>Inspect a flight with thrust vector control</summary>
+
+For a run recorded with TVC enabled, the blue dot shows yaw horizontally and pitch vertically. The telemetry panel gives the angles and the steering stage. A missing reading leaves the dial blank. A red or orange flight check deserves a closer look, even when the replay looks smooth.
+
+![TVC pitch and yaw dial, stage view and recorded telemetry](docs/studio-tvc.png)
+
+</details>
 
 ## Working with your own designs
 
