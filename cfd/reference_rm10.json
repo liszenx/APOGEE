@@ -1,0 +1,8 @@
+{"source":"NACA Report 1160 (Evans, 1953), figures 5(b), 7(d), 7(f); body alone, zero lift, transition fixed near the nose. Read by eye from the graphs before any CFD run.",
+ "reading_error":0.004,
+ "notes":["Coefficients use the largest frontal area.","The report does not say which length its Reynolds number uses; the actual model length (0.8133 of the basic length) is assumed here.","The models sat on a sting 0.36 to 0.66 of the base diameter wide; the CFD has no sting, so base drag is not a like-for-like comparison."],
+ "points":[
+ {"name":"m160_re10","mach":1.6,"reynolds":10.4e6,"total":0.163,"base":0.031,"pressure":0.044,"friction":0.092},
+ {"name":"m160_re24","mach":1.6,"reynolds":24e6,"total":0.154,"base":0.033,"pressure":0.044,"friction":0.080},
+ {"name":"m193_re9","mach":1.93,"reynolds":9e6,"total":0.168,"base":0.030,"pressure":0.042,"friction":0.088},
+ {"name":"m241_re9","mach":2.41,"reynolds":9e6,"total":0.153,"base":0.030,"pressure":0.043,"friction":0.078}]}

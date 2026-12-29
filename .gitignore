@@ -1,0 +1,14 @@
+.tools/
+build*/
+dist/
+*.log
+*.7z
+*.user
+__pycache__/
+
+tests/_release/
+*.apogee
+*.apogee.bak
+*.aerion
+.env
+.env.*
