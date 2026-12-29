@@ -6,6 +6,25 @@ One perk of a simulated launch is that you always get your rocket back.
 
 ![APOGEE in Studio dark with the nose cone selected on a 3D model](docs/studio-design.png)
 
+**Windows x64 preview** · [Build from source](#build-on-windows) · [User guide](docs/guide.md) · [Known limits](docs/compatibility.md) · [Report a bug](https://github.com/liszenx/APOGEE/issues)
+
+## What you can do
+
+| Task | Tools in APOGEE |
+| --- | --- |
+| Design a rocket | Start with a body tube, add fins and recovery hardware, then check the fit in side, rear and 3D views. Edit dimensions, materials and finishes in the inspector. |
+| Choose a motor | Filter by diameter, manufacturer or impulse class. Compare thrust curves and simulate up to 24 motors that fit the mount. Import your own `.eng`, `.rse` or ZIP file. |
+| Plan a flight | Set the launch site, wind layers and rod angle. Assign motors by stage, check staging events and save setups for repeat runs. |
+| Explore trade-offs | Use the optimizer to aim for a target altitude or reduce drift. Run a Monte Carlo study to see how changes in wind, mass and thrust spread the landing points. |
+| Review a flight | Compare runs, inspect event timing and replay stage separation in 3D. Overlay measured altitude from a CSV to see where the prediction differs. |
+| Take the design to the workshop | Print a parts report, full-size templates or a fin marking guide. Export flight data as CSV and 3D models as OBJ or FBX. |
+
+## Get started on Windows
+
+The public preview is available as source. **There is no public 0.5.0 MSI yet.** The all-in-one installer is undergoing redistribution review. GitHub’s source ZIP contains the project files and requires the [build tools below](#build-on-windows).
+
+After building, start `dist\APOGEE\APOGEE.exe`. If you built and installed the MSI locally, open **APOGEE Preview** from Start. Both versions run simulations offline. Press **Ctrl+K** to find a command or **F1** for shortcuts.
+
 ## Try a flight
 
 1. Open **Examples** and choose **A simple model rocket**. Press **Ctrl+3** to inspect it in 3D.
@@ -54,9 +73,18 @@ For the Python desktop host, place the Python 3.12.10 x64 embeddable archive at 
 
 ```powershell
 python stage.py
-python tests/run_all.py dist/APOGEE
+dist\APOGEE\desktop\python.exe dist\APOGEE\desktop\APOGEE.pyw --smoke
+python tests/verify.py
 ```
 
+For a local MSI, install WiX 3.14.1 in `.tools/wix` and run `python package.py` after staging. Check the resulting files with `python tests/verify.py --package`. The installer adds a Start menu entry and an optional desktop shortcut. Remove it under **Settings → Apps → Installed apps**. Keep a backup of your projects before changing versions.
+
+## Reporting a problem
+
+[Open an issue](https://github.com/liszenx/APOGEE/issues) with your Windows version, the steps that reproduce the problem, and what you expected to happen. If you can reproduce it with a built-in example, include its name and motor configuration. Keep personal flight logs and private designs out of public reports.
+
 ## License and credits
+
+Copyright © 2026 liszenx. APOGEE comes without warranty. This independent project is not endorsed by OpenRocket or Apogee Components.
 
 APOGEE is licensed under [GNU GPL v3](LICENSE). Thanks to Sampo Niskanen and the OpenRocket contributors for the flight engine and example designs. See the [OpenRocket license](OPENROCKET-LICENSE.txt) and [third-party notices](NOTICE.md).

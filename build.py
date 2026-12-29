@@ -4,7 +4,7 @@ import hashlib, os, shutil, subprocess, sys
 
 root=Path(__file__).resolve().parent
 os.chdir(root)
-tools=root/'.tools'
+tools=Path(os.environ.get('APOGEE_TOOLS',root/'.tools'))
 qt=tools/'Qt/6.8.3/mingw_64'
 mingw=tools/'Qt/Tools/mingw1310_64/bin'
 dest=root/'dist/APOGEE'

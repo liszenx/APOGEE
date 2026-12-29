@@ -10,10 +10,13 @@ version='0.5.0'
 msi=out/f'APOGEE-{version}-Windows-x64.msi'
 src=out/f'APOGEE-{version}-source.zip'
 with zipfile.ZipFile(src,'w',zipfile.ZIP_DEFLATED) as archive:
-    for folder in ['src','ui','worker','docs','tests','desktop','.']:
-        for p in sorted((root/folder).iterdir()):
-            if p.is_file() and not p.name.endswith('.log'):
-                archive.write(p,p.relative_to(root))
+    # Package only project inputs. Never collect local files from the root by wildcard.
+    paths=[root/n for n in ['.gitignore','CMakeLists.txt','LICENSE','NOTICE.md','OPENROCKET-LICENSE.txt','README.md','build.py','cds.py','package.py','qmlc.py','stage.py']]
+    for folder in ['src','ui','worker','docs','tests','desktop','assets','cfd']:
+        paths.extend(p for p in (root/folder).iterdir() if p.is_file() and p.suffix.lower() in {
+            '.java','.py','.pyw','.md','.txt','.json','.sh','.h','.cpp','.rc','.png','.ico','.qml','.js','.frag','.vert'})
+    for p in sorted(paths):
+        archive.write(p,p.relative_to(root))
 for name in ['README.md','NOTICE.md','LICENSE','OPENROCKET-LICENSE.txt']:
     shutil.copy2(root/name,bundle)
 shutil.copytree(root/'docs',bundle/'docs',dirs_exist_ok=True)
@@ -29,12 +32,15 @@ def add(parent,tag,**attrs):
 def identifier(p):
     return hashlib.sha1(p.relative_to(bundle).as_posix().lower().encode()).hexdigest()[:24]
 doc=ET.Element('Wix',xmlns='http://schemas.microsoft.com/wix/2006/wi')
-product=add(doc,'Product',Id='*',Name='APOGEE Preview',Language='1033',Version=version,Manufacturer='APOGEE',UpgradeCode='08F37536-A23D-4110-B431-3D889AB374CB')
+product=add(doc,'Product',Id='*',Name='APOGEE Preview',Language='1033',Version=version,Manufacturer='liszenx',UpgradeCode='08F37536-A23D-4110-B431-3D889AB374CB')
 add(product,'Package',InstallerVersion='500',Compressed='yes',InstallScope='perMachine',Description='APOGEE offline desktop preview')
 add(product,'MajorUpgrade',DowngradeErrorMessage='A newer APOGEE preview is installed.')
 add(product,'MediaTemplate',EmbedCab='yes',CompressionLevel='low')
 add(product,'UIRef',Id='WixUI_FeatureTree')
-lic=(root/'LICENSE').read_text(encoding='utf8')
+lic=("APOGEE 0.5.0 - Copyright (C) 2026 liszenx. No warranty.\n"
+     "Source: https://github.com/liszenx/APOGEE\n"
+     "Third-party components have their own terms. See docs/Notices.txt.\n\n"
+     +(root/'LICENSE').read_text(encoding='utf8'))
 rtf=root/'build/license.rtf'
 rtf.write_text(r'{\rtf1\ansi '+lic.replace('\\',r'\\').replace('{',r'\{').replace('}',r'\}').replace('\n','\\par\n')+'}',encoding='ascii',errors='replace')
 add(product,'WixVariable',Id='WixUILicenseRtf',Value=str(rtf))

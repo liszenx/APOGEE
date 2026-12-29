@@ -1,11 +1,12 @@
 """Add the Qt for Python desktop host to the offline bundle."""
 from pathlib import Path
-import shutil, zipfile, hashlib, subprocess, sys
+import os, shutil, zipfile, hashlib, subprocess, sys
 base=Path(__file__).resolve().parent
 out=base/'dist/APOGEE'
 dest=out/'desktop'
-pkgs=base/'.tools/Lib/site-packages'
-embed=base/'.tools/python.zip'
+tools=Path(os.environ.get('APOGEE_TOOLS',base/'.tools'))
+pkgs=tools/'Lib/site-packages'
+embed=tools/'python.zip'
 if not (dest/'python.exe').exists():
     if hashlib.file_digest(embed.open('rb'),'sha256').hexdigest()!='4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3':
         raise ValueError('Check embeddable Python archive')

@@ -8,7 +8,7 @@ Tracked against the [OpenRocket feature inventory](https://openrocket.info/featu
 | Documented methods | Baseline OpenRocket methods apply. No independent validation of APOGEE. |
 | Open source | GPL v3 application source supplied. |
 | RockSim and RASAero | One-way baseline import. No export to either format. |
-| Component OBJ for printing | Whole exterior preview export. No print preparation or mesh import. |
+| 3D export | OBJ with materials and binary FBX. Surface geometry is approximate. Check meshes before printing. |
 | Graphical design UI | Start empty or import. Add, copy, paste, drag to reorder or reparent, delete, filter and edit live with sliders. Per-part colour, opacity and finish. |
 | Real-time CG and CP | Launch CG with the configuration motor, dry CG, Mach 0.3 CP and stability in calibers after each edit. Markers on the rocket axis. Flight channels in results. |
 | Continuous flight summary | Explicit background runs only. |
@@ -18,19 +18,19 @@ Tracked against the [OpenRocket feature inventory](https://openrocket.info/featu
 | Components and presets | 21 palette entries. Searchable applicable presets with legacy toggle. Some components have limited controls. |
 | Trapezoid, elliptical, free-form and tube fins | Baseline import. Trapezoidal, elliptical and tube parameters plus freeform outline coordinates. Preview has limited support for concave or tube shapes. |
 | Cant | Retained by engine. Preview omits cant. |
-| Stages and clusters | Baseline import. Primary branch plot only. No staging editor. |
+| Stages and clusters | Set stage motors and separation events. Inspect flight branches in Results, replay and CSV. |
 | Pods | Baseline import and partial instance geometry. |
 | Mass and CG from geometry and density | Baseline calculation. Bulk material assignment for supported components. |
 | Mass, CG and CD overrides | Existing settings retained, selective mass editing only. |
 | Six degrees of freedom | OpenRocket compatibility worker. No enhanced solver. |
 | Extended Barrowman | Baseline engine. Stability margin and pre-flight checks; no per-component breakdown. |
-| Optimization | Not implemented. |
+| Optimization | Search for a target altitude, maximum altitude, minimum drift or lower liftoff mass within the selected bounds. |
 | Wind | Average and multi-level wind, launch site, rod and atmosphere controls in named simulation setups. No weather feed. |
-| Motor selection | Installed database with impulse class, total impulse, average and peak thrust, burn time, masses, delays, thrust curve, to-scale drawing, mount fit and thrust-to-weight. Sort and filter by class, diameter, maker and type. No external motor files. |
+| Motor selection | Installed database with impulse class, total impulse, average and peak thrust, burn time, masses, delays, thrust curve, to-scale drawing, mount fit and thrust-to-weight. Sort and filter by class, diameter, maker and type. Import .eng, .rse and ZIP motor files. |
 | Monte Carlo | Dispersion study over wind speed, wind direction, rod angle and thrust, structure-mass and drag scale factors with a fixed study seed; landing scatter, 95 % circle, apogee histogram, per-input sensitivity (linear fit), lowest rod speed and stability. Thrust scaling keeps burn time; propellant mass is not varied. Results are not saved in the project. |
 | Component analysis | No separate stability, drag or roll breakdown. |
-| Plots and presets | Eleven channels, time cursor and second-series comparison. No custom formulas or preset editor. |
-| CSV | Primary series export and measured time/altitude import. |
+| Plots and presets | Selectable channels, time cursor and second-series comparison. No custom formulas or preset editor. |
+| CSV | Flight branch export and measured time/altitude import. |
 | Simulation listeners | Imported listeners, extensions, scripts and custom expressions excluded. No third-party plugins. |
 
 ## Verification
@@ -41,4 +41,4 @@ Worker tests include all 21 palette types, stable edits, tube preset application
 
 ## Remaining roadmap
 
-Remaining component and material controls, detachable panels, accessible navigation review, external motor file management, geometry recognition, FBX, OBJ import, advanced replay, uncertainty in motor burn time, propellant mass, CG/CP location and parachute drag, CanSat separation analysis, virtual TVC, CFD and FEA are outstanding. No solver results are fabricated. SQLite, Eigen, Gradle, Blender and external solver integration are not part of this preview. Production requires a trusted signature, redistribution review, dependency sources, independent benchmarks and clean-machine installation, upgrade, repair and removal tests.
+Remaining component and material controls, detachable panels, accessible navigation review, geometry recognition, OBJ import, advanced replay, uncertainty in motor burn time, propellant mass, CG/CP location and parachute drag, CanSat separation analysis, CFD and FEA are outstanding. No solver results are fabricated. SQLite, Eigen, Gradle and external solvers are not part of this preview. Production requires a trusted signature, redistribution review, dependency sources, independent benchmarks and clean-machine installation, upgrade, repair and removal tests.

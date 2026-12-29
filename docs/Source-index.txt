@@ -1,0 +1,51 @@
+APOGEE 0.5.0 | Dependency source archives
+SHA-256 values identify the files used for this review. GitHub can regenerate ZIPs.
+
+qtbase-everywhere-src-6.8.3.zip
+https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qtbase-everywhere-src-6.8.3.zip
+SHA-256 992bf7766e214a341ef793eb3665fb784787d2fd666955f5f507f4c6f1f770dd
+
+qtdeclarative-everywhere-src-6.8.3.zip
+https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qtdeclarative-everywhere-src-6.8.3.zip
+SHA-256 3ba85e9807958bd61606ce72af189be312396030b9946ca79d9e38347306d88e
+
+qtquick3d-everywhere-src-6.8.3.zip
+https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qtquick3d-everywhere-src-6.8.3.zip
+SHA-256 d9f7e02b6abbde797814aaaa514bc0ce541a2b4e80cd6096d5492c07aeac1f41
+
+qtquicktimeline-everywhere-src-6.8.3.zip
+https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qtquicktimeline-everywhere-src-6.8.3.zip
+SHA-256 82b58107cc3d69cdabb9d4ecb54f027b5aa78aa24d8999ab55a6ea9266e16724
+
+qtshadertools-everywhere-src-6.8.3.zip
+https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qtshadertools-everywhere-src-6.8.3.zip
+SHA-256 b45e34b6f863d759d9adee6339c1664ab9bba4e1d0faf21cdc39044754412f5a
+
+qtsvg-everywhere-src-6.8.3.zip
+https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qtsvg-everywhere-src-6.8.3.zip
+SHA-256 90643c1ba05245abedc2bcd9d4f745568dc27a1b37dd3ba861fd19d8ac6a7c46
+
+pyside-setup-everywhere-src-6.8.3.tar.xz
+https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.8.3-src/pyside-setup-everywhere-src-6.8.3.tar.xz
+SHA-256 d2c896f7f1a6a7ea4c9f98cfe317272fd139703ddf612b86999f09e48aeef0e6
+
+OpenJDK17U-jdk-sources_17.0.21_9.tar.gz
+https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk-sources_17.0.21_9.tar.gz
+SHA-256 89a455fa83b19e3a166bca47a465d51712441be607543dd465083ef2437a426d
+
+temurin-build-1cf43d7a3e77886bfea7d550a902e151a87d724d.zip
+https://codeload.github.com/adoptium/temurin-build/zip/1cf43d7a3e77886bfea7d550a902e151a87d724d
+SHA-256 00a1cbe9d103742c5ab7383dfd770f2c313900eead8f5c0b894a7aad4f7a53d1
+
+openrocket-133b558de556f0282f51c3f53f3b3fc633b4310a.zip
+https://codeload.github.com/openrocket/openrocket/zip/133b558de556f0282f51c3f53f3b3fc633b4310a
+SHA-256 f776658b805dc1729145c192da53e4ad04f98ac770b2fcbb5b726b804751be96
+
+gson-2.11.0-sources.jar
+https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0-sources.jar
+SHA-256 49a853f71bc874ee1898a4ad5009b57d0c536e5a998b3890253ffbf4b7276ad3
+
+itextpdf-5.5.13.3-sources.jar
+https://repo.maven.apache.org/maven2/com/itextpdf/itextpdf/5.5.13.3/itextpdf-5.5.13.3-sources.jar
+SHA-256 8c2eeb433d5d6e7a06487164979e2212e687d1795d064fc6d6b4f14f22278077
+

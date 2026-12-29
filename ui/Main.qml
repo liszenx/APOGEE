@@ -1839,7 +1839,7 @@ ApplicationWindow {
         }
         Menu_{title:"&Help"
             Item_{action:aHelp} Item_{action:aSearch}
-            Item_{text:"About APOGEE";onTriggered:{notice="APOGEE 0.5.0 preview\nOpenRocket 24.12 engine, offline.\nResults are for education and are not validated against measured flights.";errorDialog.open()}}
+            Item_{text:"About APOGEE";onTriggered:aboutDialog.open()}
         }
     }
     Menu_{
@@ -2370,6 +2370,46 @@ ApplicationWindow {
         }
         onAccepted:deleteFlights(ids)
         onClosed:keepPromise()
+    }
+    Modal {
+        id:aboutDialog
+        objectName:"aboutApogee"
+        title:"About APOGEE"
+        width:Math.min(540,win.width-60)
+        contentItem:ColumnLayout {
+            spacing:12
+            RowLayout {
+                spacing:14
+                Image {source:win.dark?"logo-mark-dark.png":"logo-mark.png";sourceSize.width:52;sourceSize.height:52;fillMode:Image.PreserveAspectFit}
+                ColumnLayout {
+                    spacing:3
+                    Heading {text:"APOGEE 0.5.0";font.pixelSize:22}
+                    Small {text:"Windows x64 preview  ·  Copyright © 2026 liszenx"}
+                }
+            }
+            Rule {}
+            Txt {
+                Layout.fillWidth:true;wrapMode:Text.Wrap;elide:Text.ElideNone
+                text:"You may use, modify and redistribute APOGEE under the GNU General Public License, version 3. It comes with no warranty."
+            }
+            Txt {
+                Layout.fillWidth:true;wrapMode:Text.Wrap;elide:Text.ElideNone
+                text:"Flight simulations use OpenRocket 24.12 by Sampo Niskanen and contributors. This independent project is not endorsed by OpenRocket or Apogee Components."
+            }
+            Small {
+                Layout.fillWidth:true;wrapMode:Text.Wrap;elide:Text.ElideNone
+                text:"Built with Qt 6.8.3, Qt for Python, Temurin 17, Python 3.12 and Gson. OpenRocket includes iText 5.5.13.3 (AGPLv3)."
+            }
+            Small {
+                Layout.fillWidth:true;wrapMode:Text.Wrap;elide:Text.ElideNone
+                text:"For education only. Predictions have not been validated against measured flights."
+            }
+            RowLayout {
+                Btn {text:"Source code";primary:true;onClicked:Qt.openUrlExternally("https://github.com/liszenx/APOGEE")}
+                Btn {text:"License";onClicked:Qt.openUrlExternally(Qt.resolvedUrl("../docs/GPL-3.0.txt"))}
+                Btn {text:"Third-party notices";onClicked:Qt.openUrlExternally(Qt.resolvedUrl("../docs/Notices.txt"))}
+            }
+        }
     }
     Modal {id:errorDialog;title:"APOGEE"; contentItem:Txt{text:notice;wrapMode:Text.Wrap;elide:Text.ElideNone;maximumLineCount:16}}
     Modal {

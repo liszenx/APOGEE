@@ -9,7 +9,9 @@ import os, struct, subprocess, sys
 from pathlib import Path
 root=Path(__file__).resolve().parent
 ui=Path(sys.argv[1]).resolve()/'ui'
-tool=root/'.tools/Qt/6.8.3/mingw_64/bin/qmlcachegen.exe'
+tool=Path(os.environ.get('APOGEE_TOOLS',root/'.tools'))/'Qt/6.8.3/mingw_64/bin/qmlcachegen.exe'
+mingw=Path(os.environ.get('APOGEE_TOOLS',root/'.tools'))/'Qt/Tools/mingw1310_64/bin'
+os.environ['PATH']=os.pathsep.join([str(mingw),str(tool.parent),os.environ['PATH']])
 QT=0x060803   # the Qt version of both hosts
 for old in [*ui.glob('*.qmlc'),*ui.glob('*.jsc')]:old.unlink()
 total=0
@@ -27,3 +29,4 @@ for source in sorted([*ui.glob('*.qml'),*ui.glob('*.js')]):
     struct.pack_into('<q',data,16,second*1000)
     part.write_bytes(data);os.replace(part,out);total+=len(data)
 print('compiled interface:',len(list(ui.glob('*.qmlc')))+len(list(ui.glob('*.jsc'))),'files,',total//1024,'KB')
+
